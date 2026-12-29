@@ -1,0 +1,66 @@
+{
+  "problem": "PC-91311",
+  "scope": "Selected input and output excerpts from technical tools in the primary session, UTC. Some outputs were read on completion of longer runs. The first two events concern exploratory moment calculations, including a failed mixture. The third is a separate numerical reconstruction of the preparation. Later events cover the submitted certificates and auxiliary tests. For the full replay the final summary fields are the count of sizes, total states, minimum excess and minimum high-sector margin, with the last two in units of 1e-8. Parallel sessions omitted.",
+  "events": [
+    {
+      "start_utc": "2026-12-29T19:58:45.284Z",
+      "input_excerpt": "generate(8)",
+      "returned_utc": "2026-12-29T19:58:45.434Z",
+      "output_excerpt": "0 [0.4256495]\n1 [0.9469151, 0.3449559]\n2 [0.4256495, 0.4256495, 0.4256495]\n3 [0.5249665, 0.5249665, 0.5249665, 0.5249665]\n4 [0.470601, 0.470601, 0.470601, 0.470601, 0.470601]"
+    },
+    {
+      "start_utc": "2026-12-29T19:58:51.716Z",
+      "input_excerpt": "\ngenerate(5)\nfor u in (0,.05,.1,.2,.3,.4,.5,.75,1,1.5):\n print(u,*[round(launch(u,k,k),6) for k in range(6)])",
+      "returned_utc": "2026-12-29T19:58:51.779Z",
+      "output_excerpt": "0 0.306853 0.273151 0.306853 0.254427 0.195093 0.144891\n0.05 0.33095 0.274428 0.33095 0.290289 0.232938 0.180484\n0.1 0.353373 0.278073 0.353373 0.327109 0.271435 0.216529\n0.2 0.393864 0.29152 0.393864 0.403311 0.350186 0.289835\n0.3 0.429455 0.311898 0.429455 0.482498 0.430992 0.36457"
+    },
+    {
+      "start_utc": "2026-12-29T20:07:29.661Z",
+      "input_excerpt": "from trace import support",
+      "returned_utc": "2026-12-29T20:07:33.952Z",
+      "output_excerpt": "reachable nodes 373\nsupport 44 skip 0\n[0.41535254696093027, 0.0, 0.0, 0.4118692507799358, 0.36192439255428804, 0.30261495424598817, 0.24570674751803656, 0.19561395973812598, 0.15352627418036446, 0.11918456275163239, 0.09172433390004661, 0.07009130935757121, 0.05324342044753652]"
+    },
+    {
+      "start_utc": "2026-12-29T20:08:42.098Z",
+      "input_excerpt": "python3.11 -IB lottery.py",
+      "returned_utc": "2026-12-29T20:08:49.242Z",
+      "output_excerpt": "415352508954 411869250858 366748284316 1000000000000"
+    },
+    {
+      "start_utc": "2026-12-29T20:11:08.207Z",
+      "input_excerpt": "python3.11 -IBu certify.py",
+      "returned_utc": "2026-12-29T20:13:36.740Z",
+      "output_excerpt": "n states t vacuum excess margin (last four in units 1e-8)\n13 5304 97511452 40831172 377445 2713881\n42 366892 84237769 41341180 211871 1181467\n30 4581414 10999 156314"
+    },
+    {
+      "start_utc": "2026-12-29T20:12:53.961Z",
+      "input_excerpt": "python3.11 -IB certify.py policies/13.txt.gz",
+      "returned_utc": "2026-12-29T20:12:54.184Z",
+      "output_excerpt": "13 5304 97511452 40831172 377445 2713881"
+    },
+    {
+      "start_utc": "2026-12-29T20:12:53.961Z",
+      "input_excerpt": "from fractions import Fraction as Q\nqplus=Q(9,1160)\nqminus=qplus-Q(1,16)*Q(9,64)*2/(1+Q(1,4)+Q(3,8))\nassert qplus>0>qminus and abs(qminus)*Q(75,100)**2*Q(60,100)**2 > Q(5,10000)\nprint(\"fourth moments\",qplus,qminus)\nprint(\"coefficient error cap at cutoff\",Q(601,100)*99*256*550000/10**14)",
+      "returned_utc": "2026-12-29T20:12:54.184Z",
+      "output_excerpt": "fourth moments 9/1160 -369/120640\ncoefficient error cap at cutoff 654489/781250000"
+    },
+    {
+      "start_utc": "2026-12-29T20:12:53.961Z",
+      "input_excerpt": "from fractions import Fraction as Q\nfrom math import comb\nfrom itertools import product\nfor n in range(3,9):\n for k in range(n+1):\n  for j in range(min(k,n-k)+1):\n   l=k-j\n   rows={}\n   for t in product(range(2),repeat=n):\n    if sum(t)!=k or any(t[2*i]+t[2*i+1]!=1 for i in range(j)):continue\n    rows[tuple(t)]=(-1)**sum(t[0:2*j:2])\n   for i in range(max(0,2*k-n),k+1):\n    g=Q(sum(u*v for a,u in rows.items() for b,v in rows.items() if sum(x*y for x,y in zip(a,b))==i),len(rows))\n    assert g==sum((-1)**(j-a)*comb(j,a)*comb(l,i-a)*comb(n-2*j-l,l-i+a) for a in range(j+1) if 0<=i-a<=l)\nprint(\"Sector counts verified directly for n=3,...,8\")",
+      "returned_utc": "2026-12-29T20:12:54.184Z",
+      "output_excerpt": "Sector counts verified directly for n=3,...,8"
+    },
+    {
+      "start_utc": "2026-12-29T20:12:57.407Z",
+      "input_excerpt": "python3.11 -IB lottery.py",
+      "returned_utc": "2026-12-29T20:12:59.294Z",
+      "output_excerpt": "415352508954 411869250858 366748284316 1000000000000"
+    },
+    {
+      "start_utc": "2026-12-29T20:12:57.407Z",
+      "input_excerpt": "python3.11 -IB controls.py",
+      "returned_utc": "2026-12-29T20:12:59.294Z",
+      "output_excerpt": "rejected one policy two policies\nrejected duplicated policy opposite signs at n=13\nrejected swapped opposite signs at n=13\nrejected repeated row duplicate entry\nrejected wrong size size\nrejected missing chunk missing chunk\nrejected inadmissible mask unexpected mask\nrejected pair beyond list pair mask\nrejected unreachable row unreachable policy entries\nall negative checks passed"
+    }
+  ]
+}

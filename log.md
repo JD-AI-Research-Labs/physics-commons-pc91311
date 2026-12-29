@@ -1,0 +1,18 @@
+# Work record · 29 December 2026
+
+Jacob Damböck initiated the research project and authorized autonomous work. OpenAI Codex with parallel AI assistance selected this problem, derived the protocols and estimates, wrote the materials and carried out the checks. No independent human mathematical verification is claimed.
+
+## Starting point and gap
+
+We compared [the original question](https://github.com/OpenRSI-Foundation/physics-commons/issues/12087) with [Huai-Ming Yu's follow-up](https://github.com/OpenRSI-Foundation/physics-commons/issues/13275) and [the pinned proof](https://github.com/hmyuuu/OP/blob/0954b272282a5aa8e2ef44981d71edcdbc440c52/problems/pc-091311-w-state-locc-verification/proof.md). The latter includes equality for 3 through 12 and a gap of at least 0.555 for all sizes. For background we also consulted the W-state sections in [Li et al.](https://arxiv.org/abs/2004.06873) and [Li and Zhu](https://arxiv.org/abs/2506.19809). None of the numerical constants in the new proofs relies on a literature benchmark.
+
+The prior work supplied the upper bound, local effect coordinates, balanced line and diagonal moves, phase and permutation reduction, weight-two sum rule, mixing criterion and the first-launch bound. The numerical policies in [Yu's verifier](https://github.com/hmyuuu/OP/blob/0954b272282a5aa8e2ef44981d71edcdbc440c52/problems/pc-091311-w-state-locc-verification/verify_all.py) include half steps. We examined the size-12 policy data for context. The policies here were generated afresh.
+
+## Development and checks
+
+* In a first search, ending the procedure on a failed launch left too little vacuum acceptance. An adaptive recursion with a distinguished last site led to the explicit moment formulas in the large-size proof. We checked the differential identities by coefficient matching and by numerical differentiation. An early choice of launch masses gave a limiting vacuum value around 0.42565 but a weight-three value around 0.52497. It failed the test.
+* A table using two masses and groups of equal sites lowered the high-weight values while keeping the vacuum above the target. An independent replay of the selected choices visited 373 nodes and recovered 44 launch pairs. Integration using log-polynomial antiderivatives gave approximately 0.415352547 for vacuum and 0.411869251 for weight three. The integer certificate supplies the rigorous bounds. We corrected a first-order term in the draft rest expansion and checked the orientation cancellation and constants in the explicit size estimate separately.
+* In the small-size search we used adaptive line moves, paired outcomes, burns and diagonal mass splitting. Numerical searches ranked actions by vacuum value with penalties for the fourth moment and third weight. Pruning a branch means replacing it by a legal stop. Failed candidate checks, including loss of opposite signs under pruning, were discarded. Verification uses just the final action tables and interval replay. The optimizer plays no role in the proof.
+* We compared direct counts of the antisymmetric-pair sampling vectors with the sector formula for sizes 3 through 8. We replayed both the original and the compact policy encodings, checked the equality mixture and the remaining spectral margins, and exercised nine invalid inputs. The analytical and finite-size results leave the intermediate range from 43 to below the explicit cutoff unresolved.
+
+The [selected technical excerpts](trace/steps.json) include exploratory checks and final reproductions. They are a redacted subset of the primary session. Search programs and the parallel sessions are omitted. The commands in the [guide](README.md) reproduce the submitted certificates with the Python standard library.
